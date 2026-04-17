@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vittal Salud CR | Fitoterapia de Precisión</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;900&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg: #030704;
+            --emerald: #10b981;
+            --emerald-light: #34d399;
+            --accent: #fbbf24;
+            --glass: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.1);
+            --text-muted: #94a3b8;
+        }
+
+        * { box-sizing: border-box; scroll-behavior: smooth; }
+        body { background: var(--bg); color: #f1f5f9; font-family: 'Inter', sans-serif; margin: 0; overflow-x: hidden; }
+
+        /* HEADER & NAV */
+        nav { 
+            position: fixed; top: 0; width: 100%; z-index: 2000; 
+            backdrop-filter: blur(25px); background: rgba(3,7,4,0.8);
+            border-bottom: 1px solid var(--border); padding: 1rem 5%;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .logo { font-family: 'Outfit'; font-weight: 900; font-size: 1.5rem; color: var(--emerald); cursor: pointer; }
+        .nav-links { display: flex; gap: 2rem; }
+        .nav-link { text-decoration: none; color: white; font-weight: 600; font-size: 0.9rem; transition: 0.3s; opacity: 0.7; }
+        .nav-link:hover, .nav-link.active { opacity: 1; color: var(--emerald); }
+
+        /* VIEW CONTAINER */
+        #view-container { padding-top: 5rem; min-height: 100vh; }
+
+        /* HERO SECTION */
+        .hero { 
+            padding: 8rem 5% 4rem; text-align: center; 
+            background: radial-gradient(circle at top, rgba(16,185,129,0.15), transparent 70%);
+        }
+        .hero h1 { font-family: 'Outfit'; font-size: clamp(2.5rem, 8vw, 4.5rem); margin: 0; font-weight: 900; line-height: 1; letter-spacing: -2px; }
+        .hero .highlight { color: var(--emerald); }
+        .hero p { color: var(--text-muted); font-size: 1.25rem; max-width: 800px; margin: 2rem auto; }
+
+        /* COMPONENTES: PRODUCT CARDS */
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 2rem; padding: 2rem 5%; }
+        .card { 
+            background: var(--glass); border: 1px solid var(--border); border-radius: 30px; 
+            padding: 1.5rem; transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer; position: relative; display: flex; flex-direction: column;
+        }
+        .card:hover { border-color: var(--emerald); transform: translateY(-10px); background: rgba(255,255,255,0.05); }
+        .card-img { width: 100%; height: 250px; background: white; border-radius: 20px; overflow: hidden; display: flex; align-items: center; justify-content: center; padding: 1.5rem; margin-bottom: 1.5rem; }
+        .card-img img { max-width: 100%; max-height: 100%; object-fit: contain; }
+        .card-cat { font-size: 0.65rem; color: var(--emerald); font-weight: 800; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.5rem; }
+        .card-title { font-family: 'Outfit'; font-size: 1.2rem; font-weight: 700; margin: 0; line-height: 1.3; }
+        .card-price { font-size: 1.6rem; font-weight: 900; margin: 1rem 0; color: white; }
+        
+        /* SEARCH BAR */
+        .search-wrapper { max-width: 800px; margin: -2rem auto 3rem; position: relative; padding: 0 5%; }
+        .search-bar { width: 100%; padding: 1.2rem 3rem; background: var(--glass); border: 1px solid var(--border); border-radius: 100px; color: white; font-size: 1.1rem; outline: none; backdrop-filter: blur(10px); }
+        .search-bar:focus { border-color: var(--emerald); box-shadow: 0 0 30px rgba(16,185,129,0.15); }
+
+        /* PRODUCT DETAIL VIEW */
+        .detail-view { padding: 4rem 5%; max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+        .detail-gallery { background: white; border-radius: 30px; padding: 3rem; display: flex; align-items: center; justify-content: center; height: 500px; }
+        .detail-gallery img { max-width: 100%; max-height: 100%; object-fit: contain; }
+        .detail-info h2 { font-family: 'Outfit'; font-size: 3rem; margin: 0; font-weight: 900; }
+        .detail-price { font-size: 2.5rem; font-weight: 900; color: var(--emerald); margin: 1.5rem 0; }
+        .detail-desc { color: var(--text-muted); font-size: 1.1rem; margin-bottom: 2rem; }
+        
+        .clinical-box { background: var(--glass); border: 1px solid var(--border); border-radius: 20px; padding: 2rem; margin-bottom: 2rem; }
+        .clinical-box h3 { font-family: 'Outfit'; display: flex; align-items: center; gap: 0.8rem; margin-top: 0; border-bottom: 1px solid var(--border); padding-bottom: 1rem; }
+        .benefits-list { list-style: none; padding: 0; }
+        .benefits-list li { margin-bottom: 0.8rem; padding-left: 1.5rem; position: relative; font-size: 0.95rem; }
+        .benefits-list li::before { content: "✓"; position: absolute; left: 0; color: var(--emerald); font-weight: 900; }
+
+        .btn-wa { display: flex; align-items: center; justify-content: center; gap: 1rem; width: 100%; padding: 1.2rem; background: var(--emerald); color: #030704; text-decoration: none; border-radius: 100px; font-weight: 800; font-size: 1.1rem; }
+        .btn-wa:hover { background: white; transform: scale(1.02); }
+
+        /* MOBILE RESPONSIVE */
+        @media (max-width: 768px) {
+            .detail-view { grid-template-columns: 1fr; gap: 2rem; }
+            .hero h1 { font-size: 3rem; }
+            .nav-links { display: none; }
+        }
+
+        .hidden { display: none !important; }
+        
+        footer { padding: 4rem 5%; text-align: center; border-top: 1px solid var(--border); margin-top: 5rem; color: var(--text-muted); }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo" onclick="showView('home')">VITTAL SALUD CR</div>
+        <div class="nav-links">
+            <a href="#" class="nav-link" onclick="showView('catalog')">Catálogo</a>
+            <a href="#" class="nav-link" onclick="showView('protocols')">Protocolos</a>
+            <a href="#contact" class="nav-link">Contacto</a>
+        </div>
+    </nav>
+
+    <div id="view-container">
+        <!-- Views will be injected here -->
+    </div>
+
+    <footer>
+        <p>© 2025 Vittal Salud CR - Fitoterapia de Precisión Clínica</p>
+        <p style="font-size: 0.8rem; margin-top: 1rem;">Costa Rica • Grado Farmacéutico • iHerb Elite Supply</p>
+    </footer>
+
+    <script>
+        const STORE_DATA = {
+            products: [
+                {
+                    id: "meriva",
+                    name: "Curcumina Meriva® (Fitosoma)",
+                    price: 54990,
+                    category: "Antinflamatorio",
+                    image: "https://cr.iherb.com/pr/doctor-s-best-curcumin-phytosome-with-meriva-500-mg-60-veggie-caps/23083",
+                    desc: "La tecnología de fitosoma clínico permite una absorción 29 veces superior a la cúrcuma convencional. Es el estándar de oro para el manejo del dolor inflamatorio.",
+                    benefits: ["Absorción 29x superior (Phytosome)", "Bloqueo selectivo de vía COX-2", "Alivio articular profundo", "Sin rellenos sintéticos"],
+                    usage: "1 cápsula dos veces al día con alimentos.",
+                    contra: "Consulte con su médico si toma anticoagulantes."
+                },
+                {
+                    id: "inositol",
+                    name: "Mio-Inositol & D-Chiro-Inositol",
+                    price: 15950,
+                    category: "Salud Femenina",
+                    image: "https://cr.iherb.com/pr/nutricost-women-myo-d-chiro-inositol-120-capsules/124160",
+                    desc: "Ratio clínico 40:1 diseñado específicamente para el balance hormonal femenino, salud ovárica y sensibilidad a la insulina.",
+                    benefits: ["Ratio Clínico 40:1", "Balance del ciclo hormonal", "Mejora sensibilidad a insulina", "Soporte metabólico premium"],
+                    usage: "4 cápsulas diarias con agua o según prescripción.",
+                    contra: "Ninguna reportada para uso regular."
+                },
+                {
+                    id: "nmn",
+                    name: "NMN Pro Powder (Longevidad)",
+                    price: 75000,
+                    category: "Longevidad",
+                    image: "https://m.media-amazon.com/images/I/61p-2u6A98L._AC_SL1500_.jpg",
+                    desc: "Carga mitocondrial directa. Precursor de NAD+ para reparación del ADN y detener el envejecimiento biológico celular.",
+                    benefits: ["Potencializador de NAD+", "Longevidad celular activa", "Aumento de energía mental", "Protección mitocondrial"],
+                    usage: "1 scoop (250mg) sublingual por la mañana.",
+                    contra: "Uso exclusivo para adultos +25."
+                },
+                {
+                    id: "magnesio",
+                    name: "Glicinato de Magnesio 500mg",
+                    price: 14500,
+                    category: "Minerales",
+                    image: "https://m.media-amazon.com/images/I/61j6M66E6XL._AC_SL1500_.jpg",
+                    desc: "Magnesio quelado para máxima biodisponibilidad sin efectos laxantes. Ideal para la regulación del sistema nervioso central.",
+                    benefits: ["Máxima absorción (Quelado)", "Relajación del SNC", "Inductor de sueño profundo", "Regulación muscular"],
+                    usage: "2 cápsulas antes de dormir.",
+                    contra: "Cuidado en insuficiencia renal severa."
+                },
+                {
+                    id: "omega3",
+                    name: "Omega-3 Triple Strength (r-TG)",
+                    price: 35000,
+                    category: "Cardiovascular",
+                    image: "https://m.media-amazon.com/images/I/71v-K-Y-Y6L._AC_SL1500_.jpg",
+                    desc: "Aceite de pescado ultra purificado en forma de triglicéridos naturales. Certificación IFOS 5 estrellas.",
+                    benefits: ["Concentración EPA/DHA Élite", "Certificación IFOS", "Forma r-TG (Absorción max)", "Corazón y Cerebro protegidos"],
+                    usage: "1 softgel diaria con la comida más grasa.",
+                    contra: "Alergia reconocida al pescado."
+                },
+                {
+                    id: "berberina",
+                    name: "Berberina 1200mg (Ozempic Nat)",
+                    price: 24900,
+                    category: "Control Metabólico",
+                    image: "https://m.media-amazon.com/images/I/71uK3-U-Y3L._AC_SL1500_.jpg",
+                    desc: "Activador de la enzima AMPK. Conocido como el 'Ozempic Natural' para el control de glucosa y peso corporal.",
+                    benefits: ["Control de glucosa en sangre", "Activación de AMPK", "Pérdida de grasa visceral", "Pureza garantizada"],
+                    usage: "2 cápsulas al día (una antes de comida principal).",
+                    contra: "No usar junto con insulina sin supervisión médica."
+                },
+                {
+                    id: "memfood",
+                    name: "MEM Food (Soporte Cognitivo)",
+                    price: 42000,
+                    category: "Salud Cognitiva",
+                    image: "https://m.media-amazon.com/images/I/71a-K-Y-Y0L._AC_SL1500_.jpg",
+                    desc: "Fórmula maestra con Melena de León, L-Serina y PQQ. Combustible puro para la memoria y el enfoque profesional.",
+                    benefits: ["Melena de León Clínica", "L-Serina para neurogénesis", "Claridad mental inmediata", "Prevención de deterioro"],
+                    usage: "1 sobre mezclado en agua diariamente.",
+                    contra: "Consulte si está en tratamiento psiquiátrico."
+                },
+                {
+                    id: "astaxantina",
+                    name: "Astaxantina 12mg (BioAstin)",
+                    price: 32000,
+                    category: "Antioxidante",
+                    image: "https://m.media-amazon.com/images/I/71X8kGo-D6L._AC_SL1500_.jpg",
+                    desc: "El carotenoide antioxidante más potente del mundo. Protección solar interna y salud ocular avanzada.",
+                    benefits: ["Antioxidante 6000x más que Vit C", "Protección ojos y retina", "Recuperación de piel y arrugas", "Anti-inflamatorio celular"],
+                    usage: "1 cápsula diaria con alimentos grasos.",
+                    contra: "Ninguna reportada."
+                },
+                {
+                    id: "probioticos",
+                    name: "Probióticos 50 Billones (10 Cepas)",
+                    price: 28500,
+                    category: "Salud Gut",
+                    image: "https://m.media-amazon.com/images/I/71h2G+X6K1L._AC_SL1500_.jpg",
+                    desc: "Reparación intensiva de la microbiota. 10 cepas clínicas resistentes al ácido gástrico.",
+                    benefits: ["50 Billones de CFU", "10 Cepas Clínicas", "Resistente a ácidos gástricos", "Salud Digestiva e Inmune"],
+                    usage: "1 cápsula al día, preferiblemente ayunas.",
+                    contra: "Pacientes inmunosuprimidos consultar médico."
+                },
+                {
+                    id: "adaptogeno",
+                    name: "Adaptógeno Avanzado (Anti-Estrés)",
+                    price: 22500,
+                    category: "Adaptógenos",
+                    image: "https://m.media-amazon.com/images/I/71R+q0R8c0L._AC_SL1500_.jpg",
+                    desc: "Mezcla de Ashwagandha KSM-66 y Rhodiola Rosea para dominar el cortisol y el agotamiento mental.",
+                    benefits: ["Regulación del Cortisol", "Energía mental sin nervios", "Ashwagandha KSM-66", "Resiliencia ante estrés"],
+                    usage: "1 cápsula dos veces al día.",
+                    contra: "No usar en embarazo."
+                },
+                {
+                    id: "nac",
+                    name: "NAC 600mg (Selenio + Molibdeno)",
+                    price: 18900,
+                    category: "Detox",
+                    image: "https://m.media-amazon.com/images/I/71S-h-K-Y8L._AC_SL1500_.jpg",
+                    desc: "Precursor directo del Glutatión. El detox maestro para el hígado y soporte crítico pulmonar.",
+                    benefits: ["Aumento de Glutatión", "Detoxificación Hepática", "Apoyo Pulmonar", "Antioxidante Sistémico"],
+                    usage: "1 cápsula una a dos veces al día.",
+                    contra: "Cuidado en casos de asma severa."
+                },
+                {
+                    id: "theracurmin",
+                    name: "Theracurmin HP (Absorción Máxima)",
+                    price: 38470,
+                    category: "Terapéutica",
+                    image: "https://m.media-amazon.com/images/I/71G8-n-Y2L._AC_SL1500_.jpg",
+                    desc: "Curcumina de ultra-alta potencia hidrosoluble. La favorita para casos de dolor crónico agudo.",
+                    benefits: ["Absorción Ultra veloz", "Potencia clínica HP", "Reducción de dolor inmediata", "Soporte metabólico"],
+                    usage: "1 cápsula al día.",
+                    contra: "Consulte si toma warfarina."
+                },
+                {
+                    id: "boswellia",
+                    name: "Boswellia Serrata (Concentrada)",
+                    price: 19500,
+                    category: "Salud Ósea",
+                    image: "https://m.media-amazon.com/images/I/71n-K-Y-Y5L._AC_SL1500_.jpg",
+                    desc: "Extracto estandarizado para la inhibición de la enzima 5-LOX, clave en la inflamación articular.",
+                    benefits: ["Inhibidor de 5-LOX", "Salud de cartílago", "Movilidad articular mejorada", "Estandarizado 65%"],
+                    usage: "1 cápsula diaria.",
+                    contra: "Leves molestias gástricas posibles."
+                },
+                {
+                    id: "ubiquinol",
+                    name: "Ubiquinol CoQ10 200mg (Kaneka)",
+                    price: 45000,
+                    category: "Salud Corazón",
+                    image: "https://m.media-amazon.com/images/I/71m-K-Y-Y4L._AC_SL1500_.jpg",
+                    desc: "Forma reducida (activa) de CoQ10. Vital para la energía del corazón y para quienes toman estatinas.",
+                    benefits: ["Forma Kaneka Activa", "Energía Cardiovascular", "Antioxidante Lipídico", "Mitocondrial Pro"],
+                    usage: "1 softgel al día con alimentos.",
+                    contra: "Poco reportada."
+                },
+                {
+                    id: "d3k2",
+                    name: "Vitamina D3 5000 + K2 MK7",
+                    price: 16500,
+                    category: "Inmunidad",
+                    image: "https://m.media-amazon.com/images/I/71p-K-Y-Y3L._AC_SL1500_.jpg",
+                    desc: "El dúo dinámico de la inmunidad. El K2 asegura que el calcio llegue a los huesos y no a las arterias.",
+                    benefits: ["D3 de Alta Potencia", "K2 MK-7 para huesos", "Refuerzo Inmunitario", "Salud Cardiovascular"],
+                    usage: "1 softgel al día.",
+                    contra: "Consulte en hipercalcemia."
+                },
+                {
+                    id: "teanina",
+                    name: "L-Teanina 200mg (Suntheanine)",
+                    price: 12500,
+                    category: "Salud Mental",
+                    image: "https://m.media-amazon.com/images/I/71q-K-Y-Y2L._AC_SL1500_.jpg",
+                    desc: "Promueve ondas alfa en el cerebro. Calma lúcida y enfoque relajado perfecto para el trabajo intenso.",
+                    benefits: ["Ondas Alfa Cerebrales", "Calma sin sueño", "Antídoto a la cafeína", "Relajación mental"],
+                    usage: "1 cápsula dos veces al día.",
+                    contra: "Ninguna."
+                },
+                {
+                    id: "zinc",
+                    name: "Zinc Picolinato (50mg Max Abs)",
+                    price: 9500,
+                    category: "Inmunidad",
+                    image: "https://m.media-amazon.com/images/I/71s-K-Y-Y1L._AC_SL1500_.jpg",
+                    desc: "La forma de picolinato es la que mejor atraviesa la barrera celular para soporte inmune inmediato.",
+                    benefits: ["Máxima Absorción Celular", "Soporte Inmunitario Crítico", "Salud de la Piel y Acné", "Enzimático Esencial"],
+                    usage: "1 cápsula diaria con comida.",
+                    contra: "No tomar con el estómago vacío."
+                }
+            ],
+            protocols: [
+                {
+                    id: "ansiedad",
+                    name: "Protocolo Calma Total",
+                    price: 49500,
+                    tags: ["sueño", "estres", "ansiedad"],
+                    products: ["magnesio", "teanina", "adaptogeno"],
+                    desc: "Regulación integral del sistema nervioso para erradicar la ansiedad y el insomnio crónico."
+                },
+                {
+                    id: "inflamacion",
+                    name: "Protocolo Escudo Anti-Dolor",
+                    price: 109490,
+                    tags: ["dolor", "articulaciones", "artritis"],
+                    products: ["meriva", "boswellia", "omega3"],
+                    desc: "Sinergia de bloqueo LOX/COX-2 para eliminar la inflamación sistémica y el dolor articular."
+                },
+                {
+                    id: "longevidad",
+                    name: "Protocolo Longevidad Élite",
+                    price: 149000,
+                    tags: ["celular", "energia", "antiedad"],
+                    products: ["nmn", "memfood", "astaxantina"],
+                    desc: "Recarga mitocondrial profunda para detener el reloj biológico y potenciar la cognición."
+                }
+            ]
+        };
+
+        const viewContainer = document.getElementById('view-container');
+
+        function showView(viewId, params = {}) {
+            window.scrollTo(0,0);
+            if(viewId === 'home') renderHome();
+            if(viewId === 'catalog') renderCatalog();
+            if(viewId === 'detail') renderDetail(params.id);
+            if(viewId === 'protocols') renderProtocols();
+        }
+
+        function renderHome() {
+            viewContainer.innerHTML = `
+                <div class="hero">
+                    <h1>Ciencia <span class="highlight">Natural</span> de Precisión Clínico</h1>
+                    <p>No vendemos suplementos. Ayudamos a restaurar tu biología con protocolos de máxima absorción y pureza farmacéutica.</p>
+                    <button class="btn-wa" style="max-width:300px; margin: 0 auto;" onclick="showView('catalog')">Explorar Arsenal</button>
+                </div>
+                <div class="container" style="padding: 2rem 5%;">
+                    <h2 class="section-title">Nuestras Sinergias (Destacados)</h2>
+                </div>
+                <div class="grid">${STORE_DATA.products.slice(0, 4).map(p => productCard(p)).join('')}</div>
+            `;
+        }
+
+        function renderCatalog() {
+            viewContainer.innerHTML = `
+                <div class="search-wrapper">
+                    <input type="text" id="catSearch" class="search-bar" placeholder="Busca tu síntoma o producto (ej: 'dolor', 'insomio', 'azúcar')...">
+                </div>
+                <div class="container" style="padding: 0 5%;"><h2 class="section-title">Arsenal de Grado Médico</h2></div>
+                <div class="grid" id="catalogGrid">${STORE_DATA.products.map(p => productCard(p)).join('')}</div>
+            `;
+            document.getElementById('catSearch').addEventListener('input', (e) => {
+                const term = e.target.value.toLowerCase();
+                const filtered = STORE_DATA.products.filter(p => p.name.toLowerCase().includes(term) || p.category.toLowerCase().includes(term) || p.desc.toLowerCase().includes(term));
+                document.getElementById('catalogGrid').innerHTML = filtered.map(p => productCard(p)).join('');
+            });
+        }
+
+        function renderProtocols() {
+            viewContainer.innerHTML = `
+                <div class="container" style="padding: 2rem 5%;"><h2 class="section-title">Protocolos de Intervención Clínica</h2></div>
+                <div class="grid">${STORE_DATA.protocols.map(p => protocolCard(p)).join('')}</div>
+            `;
+        }
+
+        function renderDetail(id) {
+            const p = STORE_DATA.products.find(x => x.id === id);
+            viewContainer.innerHTML = `
+                <div class="detail-view">
+                    <div class="detail-gallery"><img src="${p.image}"></div>
+                    <div class="detail-info">
+                        <span class="card-cat">${p.category} | PUREZA GARANTIZADA</span>
+                        <h2>${p.name}</h2>
+                        <div class="detail-price">₡${p.price.toLocaleString()}</div>
+                        <p class="detail-desc">${p.desc}</p>
+                        
+                        <div class="clinical-box">
+                            <h3><i class="fa-solid fa-flask-vial"></i> Beneficios Clínicos</h3>
+                            <ul class="benefits-list">${p.benefits.map(b => `<li>${b}</li>`).join('')}</ul>
+                        </div>
+
+                        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:1rem; margin-bottom: 2rem;">
+                            <div class="clinical-box" style="margin:0; border-left: 4px solid var(--emerald);">
+                                <h4 style="margin:0 0 0.5rem">Modo Uso</h4>
+                                <p style="font-size: 0.8rem; margin:0">${p.usage}</p>
+                            </div>
+                            <div class="clinical-box" style="margin:0; border-left: 4px solid #f59e0b;">
+                                <h4 style="margin:0 0 0.5rem">Advertencia</h4>
+                                <p style="font-size: 0.8rem; margin:0">${p.contra}</p>
+                            </div>
+                        </div>
+
+                        <a href="https://wa.me/50672096002?text=Solicito asesoría para el producto: ${p.name}" class="btn-wa">
+                            <i class="fa-brands fa-whatsapp"></i> Comprar con Asistencia
+                        </a>
+                    </div>
+                </div>
+            `;
+        }
+
+        function productCard(p) {
+            return `
+                <div class="card" onclick="showView('detail', {id: '${p.id}'})">
+                    <div class="card-img"><img src="${p.image}"></div>
+                    <span class="card-cat">${p.category}</span>
+                    <h3 class="card-title">${p.name}</h3>
+                    <div class="card-price">₡${p.price.toLocaleString()}</div>
+                    <button class="btn-wa" style="padding: 0.8rem; font-size: 0.8rem;">Ver Ficha Técnica</button>
+                </div>
+            `;
+        }
+
+        function protocolCard(p) {
+            return `
+                <div class="card" style="border-color: var(--accent);">
+                    <div class="card-cat">Sinergia Terapéutica</div>
+                    <h3 class="card-title" style="font-size: 1.5rem;">${p.name}</h3>
+                    <p style="font-size: 0.8rem; margin: 1rem 0; opacity:0.7;">${p.desc}</p>
+                    <div class="card-price">₡${p.price.toLocaleString()}</div>
+                    <p style="font-size: 0.65rem; color: var(--emerald); font-weight:800; margin-bottom:1rem;">INCLUYE: ${p.products.map(id => STORE_DATA.products.find(x => x.id === id).name).join(' + ')}</p>
+                    <a href="https://wa.me/50672096002?text=Deseo el ${p.name}" class="btn-wa">Lo necesito ya</a>
+                </div>
+            `;
+        }
+
+        showView('home');
+    </script>
+</body>
+</html>

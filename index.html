@@ -152,53 +152,61 @@
             const p = STORE_DATA.find(x => x.id === id);
             if(!p) return showView('home');
             
-            // CONVERSOR DE TEXTO MAESTRO (Tus descripciones reales)
+            // CONVERSOR DE TEXTO MEJORADO (Tu descripción pura)
             let formattedDesc = p.fullDesc || p.desc;
-            formattedDesc = formattedDesc
-                .replace(/### (.*?)(?=\s|\*|###|$)/g, '<h4 style="color:var(--emerald); margin-top:1.5rem; font-family:Outfit;">$1</h4>')
-                .replace(/\* \*\*(.*?)\*\*/g, '<li style="margin-left:1.5rem; margin-top:0.5rem;"><strong style="color:var(--emerald-light)">$1</strong>')
-                .replace(/\* (.*?)(?=\s\*|\s###|$)/g, '<li style="margin-left:1.5rem; margin-top:0.5rem;">$1</li>');
+            
+            // 1. Títulos ###
+            formattedDesc = formattedDesc.replace(/### (.*?)(?=\*|###|$)/g, '<h4 style="color:var(--emerald); margin-top:1.8rem; font-family:Outfit; font-size:1.3rem;">$1</h4>');
+            
+            // 2. Negritas **texto**
+            formattedDesc = formattedDesc.replace(/\*\*(.*?)\*\*/g, '<strong style="color:var(--emerald-light)">$1</strong>');
+            
+            // 3. Listas con asterisco *
+            formattedDesc = formattedDesc.replace(/\* (.*?)(?=<br>|<li>|<h4>|$)/g, '<li style="margin-left:1.5rem; margin-top:0.7rem; list-style:none; border-left:2px solid var(--emerald); padding-left:10px;">$1</li>');
+            
+            // 4. Saltos de línea
+            formattedDesc = formattedDesc.replace(/\n/g, '<br>');
 
             container.innerHTML = `
                 <div class="detail-view">
                     <div class="detail-gallery">
-                        <div class="main-img-box" id="mainImgBox" style="box-shadow: 0 20px 40px rgba(0,0,0,0.4);">
+                        <div class="main-img-box" id="mainImgBox" style="box-shadow: 0 20px 40px rgba(0,0,0,0.4); background:white;">
                             <img src="${p.img}" id="productMainImg">
                         </div>
-                        <div style="display:flex; gap:10px; margin-top:1.5rem;">
-                            <div class="card-img" style="height:80px; width:80px; cursor:pointer; background:white; border-radius:15px;" onclick="updateDetailImg('${p.img}')">
+                        <div style="display:flex; gap:10px; margin-top:1.5rem; overflow-x:auto; padding-bottom:10px;">
+                            <div class="card-img" style="height:80px; min-width:80px; cursor:pointer; background:white; border-radius:15px; border:2px solid var(--border);" onclick="updateDetailImg('${p.img}')">
                                 <img src="${p.img}" style="max-height:60px">
                             </div>
-                            <div class="card-img" style="height:80px; width:80px; cursor:pointer; background:white; border-radius:15px;" onclick="updateDetailImg('${p.imgBack}')">
+                            <div class="card-img" style="height:80px; min-width:80px; cursor:pointer; background:white; border-radius:15px; border:2px solid var(--border);" onclick="updateDetailImg('${p.imgBack}')">
                                 <img src="${p.imgBack}" style="max-height:60px">
                             </div>
                             ${p.imgTech ? `
-                            <div class="card-img" style="height:80px; width:80px; cursor:pointer; background:white; border-radius:15px;" onclick="updateDetailImg('${p.imgTech}')">
+                            <div class="card-img" style="height:80px; min-width:80px; cursor:pointer; background:white; border-radius:15px; border:2px solid var(--border);" onclick="updateDetailImg('${p.imgTech}')">
                                 <img src="${p.imgTech}" style="max-height:60px">
                             </div>` : ''}
                         </div>
                     </div>
                     <div>
-                        <span style="background:var(--emerald); color:black; padding:4px 12px; border-radius:100px; font-weight:900; font-size:0.7rem; text-transform:uppercase;">${p.cat}</span>
-                        <h2 style="font-family:Outfit; font-size:3rem; margin:1rem 0; line-height:1;">${p.name}</h2>
-                        <div style="font-size:2.8rem; font-weight:900; color:var(--emerald); margin-bottom:2rem;">₡${p.price.toLocaleString()}</div>
+                        <span style="background:var(--emerald); color:black; padding:4px 12px; border-radius:100px; font-weight:900; font-size:0.7rem; text-transform:uppercase; letter-spacing:1px;">${p.cat}</span>
+                        <h2 style="font-family:Outfit; font-size:3.5rem; margin:1rem 0; line-height:1; letter-spacing:-1px;">${p.name}</h2>
+                        <div style="font-size:3rem; font-weight:900; color:var(--emerald); margin-bottom:2rem; font-family:Outfit;">₡${p.price.toLocaleString()}</div>
                         
-                        <div class="clinical-box" style="background:rgba(255,255,255,0.02); border:1px solid rgba(255,255,255,0.05); border-radius:30px; padding:2.5rem;">
-                            <h3 style="font-family:Outfit; color:var(--emerald); border-bottom:1px solid var(--border); padding-bottom:1rem; margin-bottom:1.5rem;">Análisis de Precisión</h3>
-                            <div style="line-height:1.8; font-size:1.05rem; color:#cbd5e1;">
+                        <div class="clinical-box" style="background:linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.01) 100%); border:1px solid rgba(255,255,255,0.1); border-radius:30px; padding:2rem; box-shadow: inset 0 0 20px rgba(0,0,0,0.2);">
+                            <h3 style="font-family:Outfit; color:var(--emerald); border-bottom:1px solid rgba(255,255,255,0.1); padding-bottom:1rem; margin-bottom:1.5rem; font-size:1.5rem;">Análisis de Precisión</h3>
+                            <div style="line-height:1.8; font-size:1.1rem; color:#e2e8f0;">
                                 ${formattedDesc}
                             </div>
                         </div>
 
-                        <div style="margin:2.5rem 0; display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
-                            ${p.features.map(f => `<div style="background:var(--glass); padding:1rem; border-radius:15px; font-size:0.85rem; border-left:4px solid var(--emerald); font-weight:600;">${f}</div>`).join('')}
+                        <div style="margin:2rem 0; display:grid; grid-template-columns:1fr 1fr; gap:1rem;">
+                            ${p.features.map(f => `<div style="background:var(--glass); padding:1rem; border-radius:15px; font-size:0.85rem; border-left:4px solid var(--emerald); font-weight:600; color:white;">${f}</div>`).join('')}
                         </div>
 
-                        <a href="https://wa.me/50672096002?text=Hola Vittal, deseo mi dosis de ${p.name}. ¿Tienen envío disponible hoy?" class="btn-wa">
+                        <a href="https://wa.me/50672096002?text=Hola Vittal, deseo mi dosis de ${p.name}. ¿Tienen envío disponible hoy?" class="btn-wa" style="font-size:1.2rem; padding:1.2rem;">
                             <i class="fa-brands fa-whatsapp"></i> Ordenar por WhatsApp
                         </a>
-                        <p style="text-align:center; font-size:0.85rem; color:var(--text-muted); margin-top:1.5rem; opacity:0.6;">
-                            <i class="fas fa-truck-fast"></i> Envío Prime a todo Costa Rica
+                        <p style="text-align:center; font-size:0.9rem; color:var(--text-muted); margin-top:1.5rem; opacity:0.7;">
+                            <i class="fas fa-truck-fast" style="color:var(--emerald);"></i> Envío Prime a todo Costa Rica
                         </p>
                     </div>
                 </div>
